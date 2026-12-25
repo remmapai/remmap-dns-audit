@@ -1,0 +1,21 @@
+$ORIGIN example.com.
+$TTL 3600
+@       IN SOA  ns1.example.com. hostmaster.example.com. (
+                2026122501 ; serial
+                3600       ; refresh
+                900        ; retry
+                604800     ; expire
+                300 )      ; minimum
+@       IN NS   ns1.example.com.
+@       IN NS   ns2.example.com.
+@       IN A    198.51.100.10
+@       IN MX   10 mail.example.com.
+@       IN TXT  "v=spf1 include:_spf.example.net -all"
+_dmarc  IN TXT  "v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@example.com"
+@       IN CAA  0 issue "letsencrypt.org"
+@       IN CAA  0 issuewild ";"
+@       IN DNSKEY 257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ==
+@       IN RRSIG DNSKEY 13 2 3600 20270125000000 20261225000000 12345 example.com. AAAA
+@       IN DS   12345 13 2 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+@       IN NSEC3PARAM 1 0 0 -
+mail    IN A    198.51.100.20

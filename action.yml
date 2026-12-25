@@ -1,0 +1,39 @@
+name: "RemMap DNS Audit"
+description: "Audit BIND zones, named.conf, Terraform DNS, and JSON snapshots offline for DNSSEC, SPF/DMARC/DKIM, and takeover risks."
+author: "RemMap"
+branding:
+  icon: "globe"
+  color: "blue"
+inputs:
+  path:
+    description: "DNS zone file, named.conf, Terraform DNS file, JSON snapshot, or directory to audit"
+    required: false
+    default: "."
+  input-format:
+    description: "Input format: auto, zone, bind_conf, terraform, json"
+    required: false
+    default: "auto"
+  fail-on:
+    description: "Minimum severity to fail CI: error, warning, info, none"
+    required: false
+    default: "error"
+  baseline:
+    description: "Optional baseline JSON file path to suppress known findings"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-dns-audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FORMAT: ${{ inputs.input-format }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"
