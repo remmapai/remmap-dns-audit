@@ -1,3 +1,14 @@
+> **Consolidated into flagship RemMap (`v0.11.0+`)**
+>
+> All rules (`DNS001-DNS024`) and detection logic from `remmap-dns-audit` now live in the unified flagship CLI: **[remmapai/remmap](https://github.com/remmapai/remmap)** (`network` module).
+>
+> Install & run:
+> ```bash
+> pip install remmap
+> remmap dns <path>
+> ```
+> This standalone repository is archived for historical reference.
+
 # remmap-dns-audit
 
 Zero-dependency offline DNS security and verification auditor for **BIND RFC 1035 zone files**, **BIND `named.conf`**, **Terraform DNS** (`aws_route53_record`, `cloudflare_record`, `cloudflare_dns_record`, `google_dns_record_set`), and **JSON DNS snapshots**.
